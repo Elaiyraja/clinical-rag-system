@@ -20,7 +20,7 @@ if (isFirebaseConfigured) {
   };
   const app = initializeApp(firebaseConfig);
   auth = getAuth(app);
-  db = getFirestore(app, 'ai-studio-1cd07c18-44f2-4d8c-9aa2-0696db0e750a');
+  db = getFirestore(app);
 } else {
   console.warn(`Missing Firebase configuration: ${missing.join(', ')}`);
 }

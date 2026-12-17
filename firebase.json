@@ -1,6 +1,14 @@
 {
   "firestore": {
-    "database": "ai-studio-1cd07c18-44f2-4d8c-9aa2-0696db0e750a",
+    "database": "(default)",
     "rules": "firebase/firestore.rules"
+  },
+  "hosting": {
+    "public": "frontend/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
   }
 }

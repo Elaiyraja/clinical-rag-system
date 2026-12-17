@@ -102,6 +102,18 @@ Set them for the Production environment (and Preview if needed), then deploy. Th
 
 Do not set `FIREBASE_SERVICE_ACCOUNT_PATH` on Vercel; it is only for local development because the path refers to a file on your computer. Keep `GEMINI_API_KEY` private.
 
+## Deploy the frontend to Firebase Hosting
+The Firebase project `clinical-ai-bfa39` has a registered Web app. Its public Firebase client configuration is in `frontend/.env.example`; copy it to `frontend/.env` for local builds. Firebase Hosting serves the built frontend from `frontend/dist`.
+
+```bash
+npx firebase-tools login
+npm install
+npm run build
+npx firebase-tools deploy --only hosting --project clinical-ai-bfa39
+```
+
+Firebase Hosting deploys the frontend only. The Gemini API backend is not deployed by this Hosting configuration; AI summaries need a separately deployed backend and a private `GEMINI_API_KEY`. Before using Firestore, create the `(default)` database in the intended region and configure Firebase Authentication. The current Firestore rules are for signed-in demo users only and are not suitable for real patient data. This prototype must only use synthetic records; do not enter protected health information.
+
 ## Project structure
 ```text
 ClinicalCare-AI/
