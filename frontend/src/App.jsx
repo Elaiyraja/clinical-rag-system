@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, Brain, ClipboardList, HeartPulse, LogOut, Plus, RefreshCw, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { auth, isFirebaseConfigured } from './firebase/config';
-import { GoogleAuthProvider, getRedirectResult, onAuthStateChanged, signInWithEmailAndPassword, signInWithRedirect, signOut } from 'firebase/auth';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { subscribePatients, subscribePatient, createPatient, addObservation, approveStatus, seedDemoPatients } from './services/patientService';
 import { summarizeRecords } from './services/api';
 import { demoPatients } from './data/demoPatients';
@@ -11,7 +11,7 @@ import StatusBadge from './components/StatusBadge';
 import ClinicianApproval from './components/ClinicianApproval';
 
 const categories = ['cancer','heart','brain / neurology','liver','kidney','diabetes','fracture','other'];
-function Login({ onLogin, onGoogleLogin }) {
+function Login({ onLogin }) {
   const [email,setEmail] = useState(''); const [password,setPassword] = useState(''); const [error,setError] = useState('');
   return <div className="login-wrap"><div className="login-card"><div className="brand-mark"><Activity /></div>
     <h1>ClinicalCare AI</h1><p className="muted">Synthetic-data clinical record monitoring prototype</p>
@@ -21,7 +21,6 @@ function Login({ onLogin, onGoogleLogin }) {
       <label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required /></label>
       {error && <p className="error">{error}</p>}<button className="primary full">Sign in</button>
     </form>
-    <button className="secondary full" style={{marginTop:'10px'}} onClick={async()=>{setError('');try{await onGoogleLogin()}catch(err){setError(err.message)}}}>Sign in with Google</button>
     <small className="muted">Create a test user in Firebase Authentication first.</small>
   </div></div>;
 }
@@ -52,11 +51,6 @@ function App() {
     if (!user || !selectedId) { setSelected(null); return; }
     return subscribePatient(selectedId, data => { setSelected(data); setSummary(''); }, err => setNotice(err.message));
   }, [user, selectedId]);
-  useEffect(() => {
-    if (!isFirebaseConfigured || !auth) return;
-    getRedirectResult(auth).catch(err => setNotice(err.message));
-  }, []);
-
   const counts = useMemo(() => ({
     total: patients.length,
     green: patients.filter(p=>p.status?.color==='GREEN').length,
@@ -68,9 +62,6 @@ function App() {
   if (!user) return <Login onLogin={(email,password)=>{
     if (!isFirebaseConfigured || !auth) throw new Error('Firebase is not configured.');
     return signInWithEmailAndPassword(auth,email,password);
-  }} onGoogleLogin={()=>{
-    if (!isFirebaseConfigured || !auth) throw new Error('Firebase is not configured.');
-    return signInWithRedirect(auth, new GoogleAuthProvider());
   }} />;
 
   async function run(action) {

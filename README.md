@@ -112,7 +112,7 @@ npm run build
 npx firebase-tools deploy --only hosting --project clinical-ai-bfa39
 ```
 
-Firebase Hosting deploys the frontend only. The Gemini API backend is not deployed by this Hosting configuration, so AI summaries are unavailable until a backend is deployed and configured with a private `GEMINI_API_KEY`. To sign in, enable Email/Password and Google providers in Firebase Authentication and create a synthetic-data test user. The deployed Firestore rules allow any signed-in user to read and write demo records; they are not suitable for real patient data. This prototype must only use synthetic records; do not enter protected health information.
+Firebase Hosting deploys the frontend only. The Gemini API backend is not deployed by this Hosting configuration, so AI summaries are unavailable until a backend is deployed and configured with a private `GEMINI_API_KEY`. To sign in, enable Email/Password in Firebase Authentication and create a synthetic-data test user. The deployed Firestore rules allow any signed-in user to read and write demo records; they are not suitable for real patient data. This prototype must only use synthetic records; do not enter protected health information.
 
 ## Project structure
 ```text
